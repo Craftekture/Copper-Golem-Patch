@@ -11,7 +11,8 @@ public record PluginConfig(
         int maxEntriesPerGolem,
         long entryTtlSeconds,
         int giveUpAfterRejections,
-        long unplaceableTtlSeconds
+        long unplaceableTtlSeconds,
+        boolean preferNonEmptyChestEnabled
 ) {
 
     public static PluginConfig load(JavaPlugin plugin) {
@@ -69,7 +70,8 @@ public record PluginConfig(
                 maxEntriesPerGolem,
                 entryTtlSeconds,
                 giveUpAfterRejections,
-                unplaceableTtlSeconds
+                unplaceableTtlSeconds,
+                config.getBoolean("prefer-nonempty-chest.enabled", false)
         );
     }
 }

@@ -88,3 +88,15 @@ give-up:
   # Lowering it makes them retry more often; the cost is one wasted trip
   # per retry, and only for a golem that has nothing else to do anyway.
   unplaceable-ttl-seconds: 20
+
+# ----------------------------------------------------------------------
+# Prefer an already-started chest over an empty one
+# ----------------------------------------------------------------------
+# When enabled, golems prefer a nearby Chest or Trapped Chest that already
+# contains the carried item instead of starting an empty chest. This helps
+# fill existing storage first. Full vanilla deposit chests are also rejected
+# while this option is enabled, since they cannot accept the carried item.
+# If vanilla does not select the preferred chest immediately, the plugin retries
+# for up to 10 seconds for that carried item before allowing empty-chest fallback.
+prefer-nonempty-chest:
+  enabled: false
